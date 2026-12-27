@@ -66,7 +66,7 @@ const shine = keyframes`
 
 export const MainTitle = styled(Paragraph)(() => ({
   display:'inline',
-  background: `linear-gradient(300deg, #6950E8 0%,#FB6186 25%, #6950E8 50%, #FB6186 75%,#6950E8 100%)`,
+  background: `linear-gradient(120deg, #FFFDF9 0%, #F5E6C8 35%, #FFFDF9 65%, #E8D5B0 100%)`,
   WebkitBackgroundClip: 'text',
   backgroundClip: 'text',
   WebkitTextFillColor: 'transparent',

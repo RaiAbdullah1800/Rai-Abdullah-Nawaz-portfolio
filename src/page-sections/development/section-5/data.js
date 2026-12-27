@@ -38,7 +38,7 @@ export const TOOLS_USED = [
   // 🧬 Backend / API Development
   {
     id: 6,
-    name: 'FastAPI docs',
+    name: 'FastAPI',
     designation: 'Built high-performance APIs and model endpoints with automatic docs and validation',
     image: '/static/tools/fastapi.png',
   },

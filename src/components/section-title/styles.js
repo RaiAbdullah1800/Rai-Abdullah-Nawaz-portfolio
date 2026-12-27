@@ -30,7 +30,7 @@ export const Shape = styled('div', {
   width: 140,
   marginTop: theme.spacing(1),
   borderRadius: theme.spacing(4),
-  background: 'linear-gradient(90deg, #6950E8 0%, #F600CF 120%)',
+  background: 'linear-gradient(90deg, #8D766A 0%, #BEAC94 60%, #DFD6C2 100%)',
   ...(centered && {
     marginInline: 'auto'
   })

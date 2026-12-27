@@ -1,53 +1,129 @@
-import Grid from '@mui/material/Grid2';
-import Button from '@mui/material/Button'; // MUI ICON COMPONENT
-
-import KeyboardArrowRight from '@mui/icons-material/KeyboardArrowRight'; // CUSTOM COMPONENTS
-
-import ProgressItem from './ProgressItem';
-import { Paragraph } from '@/components/typography';
-import SectionTitle from '@/components/section-title'; // STYLED COMPONENT
 import { Link } from 'react-router-dom';
+import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
+import Chip from '@mui/material/Chip';
+import Grid from '@mui/material/Grid2';
+import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';
+import KeyboardArrowRight from '@mui/icons-material/KeyboardArrowRight';
 
-import { ImageWrapper, ProgressWrapper } from './styles';
+import SectionTitle from '@/components/section-title';
+
+const CORE_TAGS = [
+  'AI Automation',
+  'Full-Stack Web & Desktop',
+  'Voice & LLM Systems',
+  'Enterprise Integrations',
+  'Docker & CI/CD'
+];
+
 export default function Section2() {
-  return <div className="py-10">
-      <Grid container spacing={3} alignItems="center">
-        <Grid size={{
-        xl: 6,
-        lg: 6,
-        xs: 12
-      }}>
-          <SectionTitle title="Who am I?" />
+  return (
+    <Box py={{ md: 8, sm: 6, xs: 4 }}>
+      <Grid container spacing={{ md: 6, sm: 4, xs: 4 }} alignItems="center">
+        {/* Left Column: About Bio, Core Capabilities & CTA */}
+        <Grid size={{ md: 6, xs: 12 }}>
+          <SectionTitle title="About Me" />
 
-          <Paragraph fontSize={16} color="text.secondary" pr={{ md: 7, xs: 0 }} sx={{ lineHeight: 1.75 }}>
-            I am an AI Automation Engineer &amp; Full-Stack Developer currently serving in the Office of AI Transformation &amp; Governance at the University of Rawalpindi (UOR). After graduating in Computer Science (UOG) and publishing peer-reviewed Computer Vision research, I built production AI web platforms at SmartZone Leaders before stepping into solo end-to-end ownership of enterprise systems at UOR—bridging legacy Oracle ERPs, containerized LMS platforms, real-time telephony, and GitOps infrastructure.
-          </Paragraph>
+          <Typography
+            variant="body1"
+            color="text.secondary"
+            sx={{
+              fontSize: { sm: 16, xs: 15 },
+              lineHeight: 1.8,
+              mb: 3
+            }}
+          >
+            I am an AI Automation Engineer &amp; Full-Stack Developer currently serving in the
+            Office of AI Transformation &amp; Governance at the University of Rawalpindi (UOR). With
+            a Computer Science foundation and peer-reviewed Computer Vision research, I design,
+            build, and operate end-to-end software—spanning enterprise automation, AI/voice
+            applications, full-stack web &amp; desktop products, and production infrastructure.
+          </Typography>
 
-          <ProgressWrapper>
-            <ProgressItem title="AI & Process Automation" value={90} />
-            <ProgressItem title="Full-Stack & Backend APIs" value={90} />
-            <ProgressItem title="DevOps & GitOps (CI/CD)" value={85} />
-          </ProgressWrapper>
+          <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap mb={3.5}>
+            {CORE_TAGS.map((tag) => (
+              <Chip
+                key={tag}
+                label={tag}
+                size="small"
+                variant="outlined"
+                sx={{ fontWeight: 500 }}
+              />
+            ))}
+          </Stack>
 
-          <ProgressWrapper>
-            <ProgressItem title="AI / LLM & Voice Systems" value={85} />
-            <ProgressItem title="Machine Learning & CV" value={75} />
-          </ProgressWrapper>
-          <Button variant="outlined" color="primary" component={Link} to="/projects">
-            For More Visit Projects Section <KeyboardArrowRight />
+          <Button
+            variant="outlined"
+            color="primary"
+            component={Link}
+            to="/projects"
+            endIcon={<KeyboardArrowRight />}
+            sx={{
+              borderRadius: 999,
+              px: 2.75,
+              fontWeight: 600,
+              width: { xs: '100%', sm: 'auto' }
+            }}
+          >
+            Explore Projects
           </Button>
         </Grid>
 
-        <Grid size={{
-        xl: 6,
-        lg: 6,
-        xs: 12
-      }}>
-          <ImageWrapper>
-            <img src="/static/aboutme/Abdullah-Nawaz.jpeg" alt="about" width="40%" />
-            <img src="/static/aboutme/Rai-Abdullah-Nawaz.png" alt="about" width="50%" />
-          </ImageWrapper>
+        {/* Right Column: Fluid, 100% Responsive Dual-Photo Editorial Overlap */}
+        <Grid size={{ md: 6, xs: 12 }}>
+          <Box
+            sx={{
+              position: 'relative',
+              width: '100%',
+              maxWidth: { xs: 360, sm: 440, md: 470 },
+              aspectRatio: '10 / 9',
+              mx: 'auto',
+              mt: { xs: 1, md: 0 }
+            }}
+          >
+            {/* Primary Formal Portrait */}
+            <Box
+              component="img"
+              src="/static/aboutme/Rai-Abdullah-Nawaz.png"
+              alt="Abdullah Nawaz"
+              sx={{
+                position: 'absolute',
+                right: 0,
+                top: 0,
+                width: '67%',
+                height: '86%',
+                objectFit: 'cover',
+                objectPosition: 'top center',
+                borderRadius: { sm: 3, xs: 2.5 },
+                boxShadow: 4,
+                border: '1px solid',
+                borderColor: 'divider'
+              }}
+            />
+
+            {/* Secondary Workspace Portrait */}
+            <Box
+              component="img"
+              src="/static/aboutme/Abdullah-Nawaz.jpeg"
+              alt="Abdullah Nawaz at Workspace"
+              sx={{
+                position: 'absolute',
+                left: 0,
+                bottom: 0,
+                width: '49%',
+                height: '58%',
+                objectFit: 'cover',
+                objectPosition: 'center',
+                borderRadius: { sm: 3, xs: 2.5 },
+                boxShadow: 6,
+                border: { sm: '5px solid', xs: '4px solid' },
+                borderColor: 'background.default'
+              }}
+            />
+          </Box>
         </Grid>
       </Grid>
-    </div>;
+    </Box>
+  );
 }

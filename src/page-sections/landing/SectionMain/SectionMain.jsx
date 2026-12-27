@@ -22,35 +22,16 @@ export default function SectionMain() {
                 sm: 36,
                 xs: 27
               }}>
-              Hey there, I’m {" "}  
-              <MainTitle fontSize={{sm:36, sx:27}} >
+              Hey there, I’m{" "}
+              <MainTitle fontSize={{ sm: 36, xs: 27 }}>
                 Abdullah Nawaz
-              </MainTitle> 
+              </MainTitle>
               <br />
-                ML Engineer
-              <Box
-                component="sup"
-                fontSize={20}
-              >
-                {' '}
-                {/* <Box
-                component='a'
-                href="https://smartzoneleaders.com/"
-                target="_blank"
-                sx={{
-                  textDecoration: 'underline',
-                }}
-                
-                >
-                  @ SZL
-                </Box> */}
-                
-              </Box>{" "}
-              × Full-Stack Dev.
+              AI Automation Engineer × Full-Stack Dev.
             </H6>
-            
+
             <Paragraph color="white" fontSize={{ sm: 20, xs: 16 }} maxWidth="600px">
-            I specialize in building AI-powered, full-stack web applications. If that’s what you need — let’s talk.
+              I design and deploy enterprise AI automation, legacy system integrations, and full-stack web applications.
             </Paragraph>
           </Box>
 

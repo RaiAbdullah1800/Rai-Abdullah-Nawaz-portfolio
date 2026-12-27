@@ -20,9 +20,9 @@ export default function LandingPageView() {
       /* CORE FEATURES AREA */
     }
       <Container maxWidth="lg">
-        <Section2/>
-        <Overview/>
-        <SZLExperience/>
+        <Section2 />
+        <SZLExperience />
+        <Overview />
       </Container>
       <Footer/>
     </Box>;

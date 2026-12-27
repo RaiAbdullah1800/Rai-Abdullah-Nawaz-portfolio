@@ -133,12 +133,78 @@ const PROJECTS = [
   },
   {
     id: 2,
+    badge: 'Enterprise · Telephony Automation',
+    organization: 'University of Rawalpindi (UOR)',
+    role: 'AI Automation Engineer (Office of AI Transformation & Governance)',
+    title: 'UOR Automated Outbound Calling Campaign System',
+    description:
+      'High-throughput Asterisk ARI outbound calling and lead-qualification platform automating 90,000+ prospect calls with 5-channel concurrency, 10-DID rotation, circuit-breaker safeguards, and sub-second WebSocket telemetry.',
+    technologies: [
+      'FastAPI',
+      'Python',
+      'Asterisk ARI',
+      'PJSIP',
+      'PostgreSQL',
+      'WebSockets',
+      'Redis',
+      'Celery',
+      'FFmpeg',
+      'Google Sheets API'
+    ],
+    image: '/static/projects/uor-calling.png',
+    imagePosition: 'top center',
+    detailedDescription:
+      'Engineered an enterprise automated outbound calling and admissions outreach platform for the University of Rawalpindi (UOR)—combining FastAPI, Asterisk ARI/PJSIP, Celery, Redis, and real-time WebSocket telemetry to qualify 90,000+ prospects automatically while preventing carrier throttling and concurrency race conditions.',
+    metrics: [
+      { value: '90,000+', label: 'Prospects Automated' },
+      { value: '5 Channels', label: 'Zero-Collision Concurrency' },
+      { value: '10-DID', label: 'Rotational Caller IDs' },
+      { value: 'Sub-Second', label: 'WebSocket Telemetry' }
+    ],
+    architecture: {
+      title: 'Real-Time Telephony Architecture: Asterisk ARI + Async FastAPI',
+      challenge:
+        'High-volume automated university outreach suffered from asynchronous DTMF race conditions under multi-channel dialing, carrier rate-limiting/spam flagging, and laggy HTTP-polled monitoring.',
+      solution:
+        'Engineered an in-process ActiveChannelRegistry and DTMF hangup guard over Asterisk ARI/PJSIP, paired with 10-DID rotational caller IDs, an auto-pausing circuit breaker, Celery/Redis queues, and sub-second WebSocket telemetry.'
+    },
+    systemsTitle: 'Key Modules & Engineering Highlights',
+    systems: [
+      {
+        title: '1. Multi-Channel Asterisk ARI Dialer & Zero-Collision DTMF Engine',
+        subtitle: 'Safe 5-channel concurrent calling with race-condition elimination',
+        highlights: [
+          'Scaled outbound call throughput to 5 concurrent PJSIP channels with zero data collisions by engineering an ActiveChannelRegistry to resolve asynchronous DTMF race conditions.',
+          'Implemented an in-memory DTMF guard in the Asterisk hangup listener so quick caller hangups after pressing "1" are reliably captured as qualified leads.'
+        ]
+      },
+      {
+        title: '2. 10-DID Rotational Caller ID & Auto-Pausing Circuit Breaker',
+        subtitle: 'Carrier-safe dialing reliability across thousands of calls',
+        highlights: [
+          'Eliminated carrier rate-limiting and spam-flagging across thousands of outbound calls via 10-DID rotational caller ID scheduling.',
+          'Built an auto-pausing circuit breaker with real-time alert banners, countdown timers, and manual override controls alongside targeted no-answer re-iteration.'
+        ]
+      },
+      {
+        title: '3. 90,000+ Prospect Lead Funnel & Sub-Second WebSocket Dashboard',
+        subtitle: 'Automated CRM sync and live campaign monitoring',
+        highlights: [
+          'Automated the lead qualification funnel for 90,000+ prospects by capturing real-time Asterisk DTMF events and syncing interested leads instantly via the Google Sheets API.',
+          'Reduced dashboard telemetry latency to sub-second updates by migrating from HTTP polling to WebSocket streams for live call monitoring, shift control, and billing analytics.'
+        ]
+      }
+    ],
+    githubLink: 'https://drive.google.com/drive/folders/1vMvr-2Zne-Y3UeY9lIolPst5Swi9TDuW?usp=sharing'
+  },
+  {
+    id: 3,
     badge: 'Healthcare AI · Voice',
     organization: 'MindMeta (UK)',
     role: 'Full-Stack & AI Engineer',
     title: 'MindMeta - AI-Powered Cognitive Care Assistant',
     description:
-      'Healthcare platform featuring real-time voice conversations between patients and empathetic AI companions for cognitive care, memory training, and family coordination.',
+      'Multi-tenant healthcare platform featuring real-time empathetic voice conversations (Hume AI & ElevenLabs), Care Home / Super Admin / Family portals, and memory-personalized dementia care.',
     technologies: [
       'React.js',
       'TypeScript',
@@ -150,6 +216,7 @@ const PROJECTS = [
       'SQLAlchemy',
       'Redis',
       'Hume AI',
+      'ElevenLabs',
       'OpenAI GPT',
       'Deepgram SDK',
       'Azure Speech',
@@ -160,37 +227,36 @@ const PROJECTS = [
     ],
     image: '/static/projects/mindmeta.png',
     detailedDescription:
-      'A production AI-powered healthcare platform built to provide empathetic cognitive care and companionship for patients through low-latency voice conversations—combining emotionally intelligent voice AI with structured medical history tracking, family coordination, and secure cloud storage.',
+      'A multi-tenant AI-powered healthcare platform built to provide empathetic cognitive care and companionship for dementia patients through low-latency voice conversations—spanning dedicated Care Home, Super Admin, and Family portals backed by FastAPI, PostgreSQL, Redis, and AWS S3.',
     metrics: [
       { value: 'Real-Time', label: 'Empathetic Voice AI' },
-      { value: '4 AI APIs', label: 'Hume · GPT · Deepgram · Azure' },
-      { value: 'Full-Stack', label: 'React TS + FastAPI' },
+      { value: 'Multi-Role', label: 'Care Home · Admin · Family' },
+      { value: 'Hume + 11Labs', label: 'Voice & Speech Pipeline' },
       { value: 'Docker + AWS', label: 'S3 Cloud Deployment' }
     ],
     architecture: {
-      title: 'System Architecture: Low-Latency Voice AI & Clinical Care Platform',
+      title: 'System Architecture: Multi-Tenant Voice AI & Clinical Care Platform',
       challenge:
-        'Delivering natural, emotionally responsive voice conversations for cognitive-care patients while securely persisting clinical summaries, family updates, and media across sessions.',
+        'Delivering natural, emotionally responsive voice conversations with speech interruption for cognitive-care patients while coordinating care homes, families, billing, and personalized memory profiles.',
       solution:
-        'Built a React/TypeScript frontend streaming real-time audio over WebSockets to a Python FastAPI backend backed by PostgreSQL, Redis session caching, and multi-provider AI orchestration (Hume AI, OpenAI GPT, Deepgram, Azure Speech) deployed with Docker and AWS S3.'
+        'Led React/TypeScript + Material-UI frontend engineering and integrated a Python FastAPI backend streaming real-time WebSocket audio across Hume AI, ElevenLabs, OpenAI GPT, and Deepgram, backed by PostgreSQL, Redis, Docker, and AWS S3.'
     },
     systemsTitle: 'Key Modules & Engineering Highlights',
     systems: [
       {
-        title: '1. Empathetic Real-Time Voice AI Pipeline',
-        subtitle: 'Low-latency conversational care powered by multi-modal speech & LLM services',
+        title: '1. Real-Time Empathetic Voice Calling (Hume AI & ElevenLabs)',
+        subtitle: 'Accessible patient call interface with live visualizers and interruption handling',
         highlights: [
-          'Integrated Hume AI for emotionally intelligent voice conversations tailored to cognitive-care companionship.',
-          'Combined Deepgram SDK and Azure Cognitive Services Speech for accurate speech-to-text and voice synthesis over real-time WebSocket / Socket.IO streams.',
-          'Used OpenAI GPT to generate personalized medical summaries and conversation takeaways.'
+          'Implemented real-time voice calling over WebSockets using Hume AI and ElevenLabs with live audio visualizers, speech interruption, and automated call dispatch.',
+          'Integrated OpenAI GPT, Deepgram SDK, and Azure Speech for personalized medical summaries and conversation takeaways.'
         ]
       },
       {
-        title: '2. Patient Care, Memory & Family Coordination Suite',
-        subtitle: 'Structured tools for patients, caregivers, and family members',
+        title: '2. Multi-Tenant Care Home, Super Admin & Family Portals',
+        subtitle: 'Role-specific workflows personalizing dementia care conversations',
         highlights: [
-          'Implemented medical history tracking, life story documentation, and media management stored securely in AWS S3.',
-          'Built family member coordination tools and appointment scheduling with intuitive Material-UI workflows and ApexCharts visualizations.'
+          'Built dedicated Care Home portals for patient/schedule management and Super Admin consoles for care home onboarding, access tiers, and billing.',
+          'Developed the family-facing portal to update patient memories, life histories, and photos in AWS S3 to personalize future AI companion conversations.'
         ]
       },
       {
@@ -206,7 +272,7 @@ const PROJECTS = [
     liveLink: 'https://mindmeta.co.uk'
   },
   {
-    id: 3,
+    id: 4,
     badge: 'Computer Vision · OCR',
     organization: 'Final Year Project',
     role: 'Full-Stack Developer',
@@ -274,7 +340,7 @@ const PROJECTS = [
     githubLink: 'https://drive.google.com/drive/folders/1t4qKyVHTZbjHFtD9ua8eIXJ2B9Y4Vylh?usp=sharing'
   },
   {
-    id: 4,
+    id: 5,
     badge: 'Cloud AI · Azure',
     organization: 'Automotive Warranty MVP',
     role: 'AI & Frontend Engineer',
@@ -339,13 +405,13 @@ const PROJECTS = [
     githubLink: 'https://drive.google.com/drive/folders/1Xhbl-WIt7TfprbPXHuRkaME6q6MM0Ccx?usp=sharing'
   },
   {
-    id: 5,
+    id: 6,
     badge: 'Desktop ERP · FinTech',
     organization: 'SME Business Suite',
     role: 'Full-Stack & Desktop Engineer',
     title: 'Friends Ledger - Complete Business Management System',
     description:
-      'Cross-platform Electron desktop application for SMEs featuring barcode/IMEI inventory, multi-investor automated profit distribution, financial statements, and thermal receipt printing.',
+      'Offline-first Electron desktop ERP for SMEs featuring COGS & multi-investor profit-split accounting, pessimistic row-level DB locks, barcode/IMEI inventory, and raw ESC/POS RTL Urdu receipt printing.',
     technologies: [
       'Electron',
       'React.js',
@@ -354,62 +420,62 @@ const PROJECTS = [
       'React Query',
       'FastAPI',
       'Python',
-      'PostgreSQL',
+      'PostgreSQL (Neon)',
       'SQLAlchemy',
       'Alembic',
+      'ESC/POS Spooler',
       'jsPDF',
       'ZXing Barcode/IMEI',
       'JWT & RBAC',
-      'TailwindCSS',
       'PyInstaller'
     ],
     image: '/static/projects/FriendsLedger.jpeg',
     detailedDescription:
-      'A comprehensive cross-platform desktop business management system engineered for small-to-medium enterprises—unifying barcode/IMEI inventory control, partial-payment sales, automated multi-investor profit sharing, and real-time financial statements (P&L, Cash Flow, Balance Sheet).',
+      'An offline-first cross-platform desktop ERP and multi-investor accounting system engineered for SMEs—delivering 100% ledger accuracy via an automated COGS and investor profit-split engine, pessimistic row-level database locks under concurrent checkout, and raw ESC/POS RTL Urdu thermal printing.',
     metrics: [
-      { value: 'Electron App', label: 'Cross-Platform Desktop' },
-      { value: 'IMEI / Barcode', label: 'Camera & Scanner Sync' },
-      { value: 'Auto Profit', label: 'Multi-Investor Splits' },
-      { value: 'P&L · Cash Flow', label: 'Full Financial Suite' }
+      { value: '100% Ledger', label: 'COGS & Profit-Split Engine' },
+      { value: 'Row-Level', label: 'Pessimistic DB Locks' },
+      { value: 'ESC/POS RTL', label: 'Raw Urdu Thermal Printing' },
+      { value: 'Offline-First', label: 'Electron + PyInstaller' }
     ],
     architecture: {
-      title: 'Desktop-First Full-Stack Architecture',
+      title: 'Offline-First Desktop ERP & Accounting Architecture',
       challenge:
-        'SME retail and trading businesses needed reliable desktop software capable of barcode/IMEI tracking, thermal receipt printing, complex investor profit-sharing math, and strict audit trails.',
+        'Retail trading SMEs needed zero-drift financial accounting under concurrent checkouts, complex multi-investor COGS profit splits, and instant RTL Urdu thermal receipts in an offline-capable desktop app.',
       solution:
-        'Paired an Electron + React/Material-UI desktop frontend (with React Query sync and ZXing scanning) with a packaged FastAPI + PostgreSQL/SQLAlchemy backend and automated PDF/thermal receipt generation.'
+        'Bundled FastAPI + React/Material-UI via PyInstaller and Electron backed by PostgreSQL/SQLAlchemy with pessimistic row-level database locks, ZXing barcode/IMEI scanning, and raw ESC/POS raster spooler streams.'
     },
     systemsTitle: 'Key Modules & Engineering Highlights',
     systems: [
       {
-        title: '1. Inventory Management & Barcode / IMEI Scanning',
-        subtitle: 'Accurate stock tracking with webcam & barcode integration',
+        title: '1. Automated COGS, Multi-Investor Profit Splits & Row-Level Locks',
+        subtitle: 'Guaranteed 100% ledger accuracy under concurrent retail checkout',
+        highlights: [
+          'Guaranteed 100% ledger accuracy by engineering an automated Cost of Goods Sold (COGS) and multi-investor profit-split engine.',
+          'Eliminated balance drift under concurrent checkouts by enforcing pessimistic row-level database locks, alongside full P&L, Cash Flow, and Balance Sheet reports.'
+        ]
+      },
+      {
+        title: '2. Raw ESC/POS RTL Urdu Receipt Printing & Offline Packaging',
+        subtitle: 'Low-latency thermal printing and portable desktop deployment',
+        highlights: [
+          'Cut receipt print latency by compiling RTL Urdu raster layouts directly into raw ESC/POS spooler streams.',
+          'Engineered an offline-first desktop ERP by bundling FastAPI and React via PyInstaller and Electron Builder, secured with JWT and RBAC.'
+        ]
+      },
+      {
+        title: '3. Barcode / IMEI Inventory & Refund Reversals',
+        subtitle: 'Accurate stock tracking with webcam & scanner integration',
         highlights: [
           'Built real-time inventory management with barcode and IMEI scanning powered by ZXing and React Webcam.',
-          'Implemented refund processing with automatic inventory reversal and full transaction audit trails.'
-        ]
-      },
-      {
-        title: '2. Multi-Investor Profit Distribution & Financial Reporting',
-        subtitle: 'Automated accounting statements and investor ledgers',
-        highlights: [
-          'Engineered automated multi-investor profit-sharing algorithms alongside partial-payment sales tracking.',
-          'Generated comprehensive financial reports including Profit & Loss (P&L), Cash Flow, and Balance Sheets.'
-        ]
-      },
-      {
-        title: '3. Thermal Receipt Printing & Portable Desktop Packaging',
-        subtitle: 'Native Electron deployment with secure RBAC',
-        highlights: [
-          'Integrated jsPDF and thermal printer support for branded customer receipts and ledger exports.',
-          'Packaged for portable desktop deployment using Electron Builder and PyInstaller, secured with JWT authentication and RBAC.'
+          'Implemented partial-payment tracking and refund processing with automatic inventory reversal and audit trails.'
         ]
       }
     ],
     githubLink: 'https://drive.google.com/drive/folders/1L1Fn0rIr4jpNOWmxx9YqBHEts9-2Yz6H?usp=sharing'
   },
   {
-    id: 6,
+    id: 7,
     badge: 'Retail SaaS · POS',
     organization: 'Retail Operations Suite',
     role: 'Full-Stack Engineer',

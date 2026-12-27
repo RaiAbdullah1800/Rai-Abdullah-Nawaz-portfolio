@@ -19,22 +19,19 @@ export default function Section2() {
       }}>
           <SectionTitle title="Who am I?" />
 
-          <Paragraph fontSize={16} color="text.secondary" pr={7}>
-            <Paragraph fontSize={16} color="text.secondary" pr={7}>
-              I am a Full Stack Developer evolved into an AI & Computer Vision Engineer. After 1.5 years of building robust web architectures, I pivoted my professional focus in late 2024 to specialize in Machine Learning. Today, I bridge the gap between visual intelligence and web—building 'intelligent' applications that interpret visual data to solve real-world problems for SMBs. My mission is to move beyond static data and build seamless, CV-powered tools that act on the world in real-time.
-            </Paragraph>
-
+          <Paragraph fontSize={16} color="text.secondary" pr={{ md: 7, xs: 0 }} sx={{ lineHeight: 1.75 }}>
+            I am an AI Automation Engineer &amp; Full-Stack Developer currently serving in the Office of AI Transformation &amp; Governance at the University of Rawalpindi (UOR). After graduating in Computer Science (UOG) and publishing peer-reviewed Computer Vision research, I built production AI web platforms at SmartZone Leaders before stepping into solo end-to-end ownership of enterprise systems at UOR—bridging legacy Oracle ERPs, containerized LMS platforms, real-time telephony, and GitOps infrastructure.
           </Paragraph>
 
           <ProgressWrapper>
-            <ProgressItem title="Full Stack Development" value={90} />
-            <ProgressItem title="Machine Learning Engineering" value={65} />
-            <ProgressItem title="API Development (REST)" value={85} />
+            <ProgressItem title="AI & Process Automation" value={90} />
+            <ProgressItem title="Full-Stack & Backend APIs" value={90} />
+            <ProgressItem title="DevOps & GitOps (CI/CD)" value={85} />
           </ProgressWrapper>
 
           <ProgressWrapper>
-            <ProgressItem title="AI Integration in Web Apps" value={75} />
-            <ProgressItem title="DevOps & Deployment (CI/CD)" value={60} />
+            <ProgressItem title="AI / LLM & Voice Systems" value={85} />
+            <ProgressItem title="Machine Learning & CV" value={75} />
           </ProgressWrapper>
           <Button variant="outlined" color="primary" component={Link} to="/projects">
             For More Visit Projects Section <KeyboardArrowRight />

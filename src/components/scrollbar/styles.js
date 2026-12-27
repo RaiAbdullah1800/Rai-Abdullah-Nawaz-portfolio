@@ -13,7 +13,7 @@ export const StyledScrollBar = styled(SimpleBar)(({
       opacity: 1
     },
     '&:before': {
-      backgroundColor: alpha(theme.palette.grey[isDark(theme) ? 700 : 300], 0.6)
+      backgroundColor: alpha(theme.palette.primary[isDark(theme) ? 400 : 700], isDark(theme) ? 0.45 : 0.55)
     }
   },
   '& .simplebar-track.simplebar-vertical': {

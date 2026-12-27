@@ -24,6 +24,7 @@ import CheckBoxIcon from '@/icons/CheckBoxIcon';
 import BlankCheckBoxIcon from '@/icons/BlankCheckBoxIcon';
 import CheckboxIndeterminateIcon from '@/icons/CheckboxIndeterminateIcon'; // CUSTOM UTILS METHOD
 
+import { alpha } from '@mui/material/styles';
 import { isDark } from '@/utils/constants';
 
 const componentsOverride = theme => {
@@ -39,13 +40,48 @@ const componentsOverride = theme => {
           margin: 0,
           padding: 0,
           boxSizing: 'border-box',
-          scrollBehavior: 'smooth'
+          scrollBehavior: 'smooth',
+          '&::-webkit-scrollbar': {
+            width: 9,
+            height: 9
+          },
+          '&::-webkit-scrollbar-track': {
+            backgroundColor: 'transparent'
+          },
+          '&::-webkit-scrollbar-thumb': {
+            backgroundColor: alpha(isDark(theme) ? primary[400] : primary[700], isDark(theme) ? 0.35 : 0.45),
+            borderRadius: 999,
+            border: '2px solid transparent',
+            backgroundClip: 'content-box',
+            transition: 'background-color 0.2s ease'
+          },
+          '&::-webkit-scrollbar-thumb:hover': {
+            backgroundColor: alpha(isDark(theme) ? primary[400] : primary[700], isDark(theme) ? 0.65 : 0.8)
+          },
+          '&::-webkit-scrollbar-thumb:active': {
+            backgroundColor: primary[700]
+          },
+          '&::-webkit-scrollbar-button': {
+            display: 'none',
+            width: 0,
+            height: 0
+          },
+          '&::-webkit-scrollbar-corner': {
+            backgroundColor: 'transparent'
+          }
+        },
+        '@supports not selector(::-webkit-scrollbar)': {
+          '*': {
+            scrollbarWidth: 'thin',
+            scrollbarColor: `${alpha(isDark(theme) ? primary[400] : primary[700], 0.5)} transparent`
+          }
         },
         html: {
           width: '100%',
           height: '100%',
           WebkitOverflowScrolling: 'touch',
-          MozOsxFontSmoothing: 'grayscale'
+          MozOsxFontSmoothing: 'grayscale',
+          backgroundColor: theme.palette.background.default
         },
         body: {
           width: '100%',

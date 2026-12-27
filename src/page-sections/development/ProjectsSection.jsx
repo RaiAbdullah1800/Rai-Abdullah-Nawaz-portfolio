@@ -1,12 +1,24 @@
 import { useState } from 'react';
+import Accordion from '@mui/material/Accordion';
+import AccordionDetails from '@mui/material/AccordionDetails';
+import AccordionSummary from '@mui/material/AccordionSummary';
 import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
-import Grid from '@mui/material/Grid2';
-import Stack from '@mui/material/Stack';
+import Chip from '@mui/material/Chip';
 import Container from '@mui/material/Container';
-import Modal from '@mui/material/Modal';
-import Typography from '@mui/material/Typography';
+import Divider from '@mui/material/Divider';
+import Grid from '@mui/material/Grid2';
 import IconButton from '@mui/material/IconButton';
+import Modal from '@mui/material/Modal';
+import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';
+import CloseIcon from '@mui/icons-material/Close';
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import OpenInNewIcon from '@mui/icons-material/OpenInNew';
+import SchoolIcon from '@mui/icons-material/School';
+import VerifiedIcon from '@mui/icons-material/Verified';
+import Scrollbar from '@/components/scrollbar';
 import SectionTitle from '@/components/section-title';
 // CUSTOM COMPONENTS
 import { H2, H6, Paragraph } from '@/components/typography';
@@ -14,268 +26,476 @@ import { H2, H6, Paragraph } from '@/components/typography';
 const PROJECTS = [
   {
     id: 1,
-    title: 'MindMeta - AI-Powered Cognitive Care Assistant',
-    description: 'Healthcare platform featuring real-time voice conversations between patients and empathetic AI companions for cognitive care and memory training.',
+    featured: true,
+    badge: 'Flagship · Enterprise',
+    organization: 'University of Rawalpindi (UOR)',
+    role: 'AI Automation Engineer (Solo End-to-End Owner)',
+    title: 'UOR Enterprise LMS, Legacy ERP Integration & Academic Automation',
+    description:
+      'Architected, built, and deployed a containerized Moodle 4.5 LTS platform bridged to a legacy Oracle 10g/11g ERP—automating ODL xAPI attendance, IAM/SSO, HEC 75% compliance, QEC evaluations, and GitOps CI/CD.',
     technologies: [
-      // Core Frontend Technologies
-      'React.js', 'TypeScript', 'Vite', 'Material-UI', 'React Router',
-      
-      // Core Backend Technologies
-      'FastAPI', 'Python', 'PostgreSQL', 'SQLAlchemy', 'Redis',
-      
-      // AI/ML Technologies (Most Important)
-      'Hume AI', 'OpenAI GPT', 'Deepgram SDK', 'Azure Cognitive Services Speech',
-      
-      // Real-time & Authentication
-      'WebSocket', 'Socket.IO', 'JWT Authentication',
-      
-      // Database & ORM
-      'Alembic', 'Pydantic', 'psycopg2-binary',
-      
-      // Cloud & Deployment
-      'Docker', 'AWS S3', 'Boto3',
-      
-      // Frontend Libraries (Medium Importance)
-      'Emotion', 'Framer Motion', 'Axios', 'Formik', 'Yup', 'ApexCharts', 'i18next',
-      'Date-fns', 'React Hot Toast', 'Lucide React', 'Lottie Files',
-      
-      // React Components (Medium Importance)
-      'React Dropzone', 'React Select', 'React Phone Input', 'React OTP Input',
-      
-      // Python Libraries (Medium Importance)
-      'bcrypt', 'passlib', 'python-jose', 'python-multipart', 'python-dotenv',
-      'requests', 'httpx', 'pymongo',
-      
-      // Data Science & Audio (Least Important)
-      'scikit-learn', 'numpy', 'scipy', 'pydub', 'simpleaudio', 'sounddevice',
-      
-      // Utilities & Misc (Least Important)
-      'Moment.js', 'UUID', 'Nanoid', 'P5.js', 'Regenerator Runtime'
+      'Python 3',
+      'Moodle 4.5 LTS',
+      'Oracle 10g/11g (Thick Mode)',
+      'Docker & Docker Compose',
+      'PHP 8.3',
+      'PostgreSQL 16',
+      'Redis 7',
+      'Nginx',
+      'Linux VM Administration',
+      'GitHub Actions (Self-Hosted GitOps)',
+      'H5P / xAPI Telemetry',
+      'Google Workspace OAuth 2.0',
+      'TCPDF',
+      'Bash',
+      'SCSS',
+      'JavaScript',
+      'Mustache'
+    ],
+    image: '/static/projects/uor-lms.png',
+    imagePosition: 'top left',
+    liveLink: 'https://moodle.uor.edu.pk',
+    liveLinkLabel: 'Live LMS Portal',
+    detailedDescription:
+      'As an AI Automation Engineer (Solo End-to-End Owner) at the University of Rawalpindi (UOR), I architected, developed, and deployed a containerized Enterprise Learning Management System (Moodle 4.5 LTS) and automated the university’s core academic, administrative, and operational workflows from end to end—eliminating manual administrative bottlenecks across enrollment, ODL attendance, quality assurance, course operations, and software delivery.',
+    metrics: [
+      { value: '57,000+', label: 'Production LOC' },
+      { value: '190+', label: 'Commits (~3 Months)' },
+      { value: '100% Solo', label: 'End-to-End Ownership' },
+      { value: '2 Linux VMs', label: 'Staging & Prod GitOps' }
+    ],
+    architecture: {
+      title: 'Core Architectural Challenge: Legacy Monolith ↔ Modern Container Stack',
+      challenge:
+        'Institutional data resided in a legacy monolithic Oracle 10g/11g ERP, while modern digital learning required a resilient, high-throughput LMS stack (Moodle 4.5 LTS, PHP 8.3-FPM, PostgreSQL 16, Redis 7, Nginx).',
+      solution:
+        'Engineered a tightly integrated yet architecturally decoupled Python automation layer (Oracle Instant Client / Thick Mode) with self-healing sync pipelines, preflight smoke tests, concurrency locking, anomaly guardrails, and automated reconciliation—propagating schedule shifts, repeaters, and late enrollments automatically without destabilizing the legacy database.'
+    },
+    systemsTitle: 'Flagship Automation Systems Delivered',
+    systems: [
+      {
+        title: '1. Automated Activity-Based Attendance System (ODL Courses)',
+        subtitle: 'Telemetry-driven attendance engine replacing manual roll-call for Open & Distance Learning',
+        highlights: [
+          'xAPI & Activity Verification: Enforces H5P interactive video xAPI full-completion, configurable minimum watch percentages, end-of-video comprehension checks, and quiz/assignment quality gates.',
+          'Anti-Clustering & Policy Automation: Validates engagement spacing to prevent last-minute bulk clicking, backed by institutional presets and a 2-step policy wizard.',
+          'Zero-Touch Cutoff Snapshots: Scheduled cron engine evaluates readiness, locks attendance at cutoff windows, and publishes live student progress banners, timeline events, and notifications.'
+        ]
+      },
+      {
+        title: '2. Legacy Oracle ERP ↔ LMS Sync & Identity Lifecycle (IAM)',
+        subtitle: 'Continuous academic provisioning and authoritative Google Workspace SSO governance',
+        highlights: [
+          'Zero-Touch Academic Provisioning: Automatically builds academic category hierarchies, separates Theory/Lab course shells, enforces teacher-first gating, reconciles enrollments/de-enrollments, syncs portraits, and archives concluded semesters.',
+          'Automated IAM & SSO Governance: Integrated Google Workspace OAuth 2.0 SSO with authoritative ERP identity reconciliation, automatic profile-field locking, identity lifecycle enforcement, and a quarantine approval queue for non-ERP accounts.'
+        ]
+      },
+      {
+        title: '3. Real-Time Attendance Bridge, HEC Compliance & Maker-Checker Governance',
+        subtitle: 'Live timetable/attendance sync with strict approval controls and compliance analytics',
+        highlights: [
+          'Automated Compliance Tracking: Real-time bridge syncing legacy ERP timetables and attendance slots into interactive student/faculty portals, computing 3-tier HEC 75% attendance thresholds and live recoverability metrics.',
+          'Maker-Checker Governance: Structured approval workflow for make-up classes, past-date unlocks, and attendance corrections—complete with pre-flight date validation, department coordinator routing, audit trails, and a misuse monitor.'
+        ]
+      },
+      {
+        title: '4. Automated Master Course Merging & Section Operations',
+        subtitle: 'Unified cross-listed course management with safe audit locks and rollbacks',
+        highlights: [
+          'Automates merging of cross-listed course sections into unified Master Courses with read-only archiving of feeder shells.',
+          'Includes standardized Section A–Z cohort builders, QEC audit locks, content-aware unmerging, and snapshot rollbacks.'
+        ]
+      },
+      {
+        title: '5. Double-Blind Quality Assurance (QEC) Evaluation & PDF Reporting Suite',
+        subtitle: 'End-to-end automated institutional evaluation, compliance lockdown, and dossier generation',
+        highlights: [
+          'Built from scratch with dynamic ERP-driven audience targeting, automated campaign scheduling, zero-bypass student compliance lockdown with auto-unlock upon completion, and cross-listed report merging.',
+          'Automated multi-dimensional scoring, 6-tier performance band classification, Excel exports, and server-side A4 institutional letterhead PDF dossier generation (TCPDF).'
+        ]
+      },
+      {
+        title: '6. Automated DevOps, Zero-SSH GitOps CI/CD & Linux VM Operations',
+        subtitle: 'Production-grade 12-factor Docker Compose operations across isolated Staging & Production VMs',
+        highlights: [
+          'Zero-SSH GitOps Pipelines: Self-hosted GitHub Actions CD (develop → Staging, protected PRs to main → Production) that toggle branded maintenance pages, apply DB migrations, seed offline H5P libraries and Redis MUC mappings, reload PHP-FPM OPcache, purge caches, and verify live HTTP health.',
+          'Automated Rehydration & DR: Scheduled backup/restore pipelines, automated SSL/TLS certificate renewal, and PII-sanitized Production-to-Staging rehydration for realistic testing.'
+        ]
+      }
+    ],
+    training: {
+      badge: 'Official University Feature · 17 Dec 2026',
+      title: 'Faculty Training on AI-Integrated Academic Workflows & Moodle Management',
+      summary:
+        'Conducted an official hands-on training session for UOR faculty covering the Real-Time ERP Attendance Dashboard, Combined Courses & New Course Cards, and Section & Group-Based Management—driving university-wide adoption.',
+      url: 'https://uor.edu.pk/news-event/university-of-rawalpindi-conducts-training-on-ai-integrated-academic-workflows-and-moodle-management'
+    }
+  },
+  {
+    id: 2,
+    badge: 'Healthcare AI · Voice',
+    organization: 'MindMeta (UK)',
+    role: 'Full-Stack & AI Engineer',
+    title: 'MindMeta - AI-Powered Cognitive Care Assistant',
+    description:
+      'Healthcare platform featuring real-time voice conversations between patients and empathetic AI companions for cognitive care, memory training, and family coordination.',
+    technologies: [
+      'React.js',
+      'TypeScript',
+      'Vite',
+      'Material-UI',
+      'FastAPI',
+      'Python',
+      'PostgreSQL',
+      'SQLAlchemy',
+      'Redis',
+      'Hume AI',
+      'OpenAI GPT',
+      'Deepgram SDK',
+      'Azure Speech',
+      'WebSocket / Socket.IO',
+      'JWT & RBAC',
+      'Docker',
+      'AWS S3'
     ],
     image: '/static/projects/mindmeta.png',
-    detailedDescription: 'A comprehensive AI-powered healthcare platform designed to provide cognitive care and companionship for patients through voice-based interactions. Built full-stack application with React.js/TypeScript frontend featuring Material-UI components and real-time WebSocket communication. Developed Python/FastAPI backend with PostgreSQL database and Redis caching for session management. Integrated cutting-edge AI technologies including Hume AI for emotionally intelligent voice conversations, OpenAI GPT for personalized medical summaries, Deepgram for speech-to-text processing, and Azure Cognitive Services for additional voice capabilities. Implemented secure JWT authentication, role-based access control, and comprehensive patient data management. Features include real-time voice conversations with AI assistants, medical history tracking, life story documentation, family member coordination, appointment scheduling, and media management. Deployed using Docker containers with AWS cloud integration and S3 for file storage. Demonstrates expertise in full-stack development, AI/ML integration, real-time systems, and healthcare technology innovation.',
+    detailedDescription:
+      'A production AI-powered healthcare platform built to provide empathetic cognitive care and companionship for patients through low-latency voice conversations—combining emotionally intelligent voice AI with structured medical history tracking, family coordination, and secure cloud storage.',
+    metrics: [
+      { value: 'Real-Time', label: 'Empathetic Voice AI' },
+      { value: '4 AI APIs', label: 'Hume · GPT · Deepgram · Azure' },
+      { value: 'Full-Stack', label: 'React TS + FastAPI' },
+      { value: 'Docker + AWS', label: 'S3 Cloud Deployment' }
+    ],
+    architecture: {
+      title: 'System Architecture: Low-Latency Voice AI & Clinical Care Platform',
+      challenge:
+        'Delivering natural, emotionally responsive voice conversations for cognitive-care patients while securely persisting clinical summaries, family updates, and media across sessions.',
+      solution:
+        'Built a React/TypeScript frontend streaming real-time audio over WebSockets to a Python FastAPI backend backed by PostgreSQL, Redis session caching, and multi-provider AI orchestration (Hume AI, OpenAI GPT, Deepgram, Azure Speech) deployed with Docker and AWS S3.'
+    },
+    systemsTitle: 'Key Modules & Engineering Highlights',
+    systems: [
+      {
+        title: '1. Empathetic Real-Time Voice AI Pipeline',
+        subtitle: 'Low-latency conversational care powered by multi-modal speech & LLM services',
+        highlights: [
+          'Integrated Hume AI for emotionally intelligent voice conversations tailored to cognitive-care companionship.',
+          'Combined Deepgram SDK and Azure Cognitive Services Speech for accurate speech-to-text and voice synthesis over real-time WebSocket / Socket.IO streams.',
+          'Used OpenAI GPT to generate personalized medical summaries and conversation takeaways.'
+        ]
+      },
+      {
+        title: '2. Patient Care, Memory & Family Coordination Suite',
+        subtitle: 'Structured tools for patients, caregivers, and family members',
+        highlights: [
+          'Implemented medical history tracking, life story documentation, and media management stored securely in AWS S3.',
+          'Built family member coordination tools and appointment scheduling with intuitive Material-UI workflows and ApexCharts visualizations.'
+        ]
+      },
+      {
+        title: '3. Backend API, Security & Cloud Infrastructure',
+        subtitle: 'Scalable FastAPI services with strict access controls',
+        highlights: [
+          'Developed modular Python/FastAPI REST & WebSocket APIs with PostgreSQL, SQLAlchemy ORM, Alembic migrations, and Redis session caching.',
+          'Enforced JWT authentication, role-based access control (RBAC), and containerized deployment via Docker.'
+        ]
+      }
+    ],
     githubLink: 'https://drive.google.com/drive/folders/1e-B-1Xp4CeNBZwHB8x_CxEy21ap3mo_b?usp=sharing',
     liveLink: 'https://mindmeta.co.uk'
   },
   {
-    id: 2,
+    id: 3,
+    badge: 'Computer Vision · OCR',
+    organization: 'Final Year Project',
+    role: 'Full-Stack Developer',
     title: 'Readorama - Video Text Extraction Platform',
-    description: 'Advanced full-stack web application that extracts text from video frames using OCR technology, featuring user authentication, real-time processing, and intelligent text recognition.',
+    description:
+      'Full-stack web application that extracts searchable text from video frames using OCR and FFmpeg frame pipelines, complete with user authentication and frame-mapped results.',
     technologies: [
-      // Core Frontend Technologies
-      'React.js', 'Vite', 'React Router', 'React Icons', 'Axios',
-      
-      // Core Backend Technologies
-      'Node.js', 'Express.js', 'MongoDB', 'Mongoose', 'ES6+',
-      
-      // OCR & Computer Vision
-      'Tesseract.js', 'Sharp', 'FFmpeg', 'fluent-ffmpeg',
-      
-      // Authentication & Security
-      'JWT Authentication', 'bcryptjs', 'cookie-parser', 'cors',
-      
-      // File Handling & Processing
-      'Multer', 'body-parser', 'express-validator',
-      
-      // Development Tools
-      'Nodemon', 'ESLint', 'Prettier', 'dotenv',
-      
-      // Frontend Libraries
-      'React DOM', '@vitejs/plugin-react', '@types/react',
-      
-      // Backend Utilities
-      'jsonwebtoken', 'mongoose', 'sharp', 'tesseract.js'
+      'React.js',
+      'Vite',
+      'React Router',
+      'Node.js',
+      'Express.js',
+      'MongoDB',
+      'Mongoose',
+      'Tesseract.js',
+      'FFmpeg',
+      'Sharp',
+      'Multer',
+      'JWT Authentication',
+      'bcryptjs'
     ],
     image: '/static/projects/Readorama.jpeg',
-    detailedDescription: 'Sophisticated full-stack web application that leverages Optical Character Recognition (OCR) technology to extract text from video frames. Developed as final year project demonstrating advanced computer vision integration and modern web development practices. Built React.js frontend with Vite for optimal development experience, featuring responsive design and real-time processing feedback. Implemented Express.js backend with RESTful API architecture following MVC pattern and modular route handlers. Integrated Tesseract.js OCR engine with FFmpeg for video frame extraction and text recognition optimization. Created secure JWT-based authentication system with bcrypt password hashing and role-based access control. Features include efficient video upload system with Multer for handling large files, intelligent frame extraction algorithms, text result visualization with frame mapping, user account management with secure registration/login, and scalable MongoDB database design with Mongoose ODM. Demonstrates expertise in full-stack development, computer vision integration, video processing, authentication systems, and modern JavaScript ecosystem with focus on performance optimization and user experience.',
+    detailedDescription:
+      'A full-stack Optical Character Recognition (OCR) platform engineered to automatically extract, map, and visualize text appearing across video frames—combining automated FFmpeg frame extraction, Sharp image preprocessing, and Tesseract.js recognition inside a secure MERN application.',
+    metrics: [
+      { value: 'Video → Text', label: 'Automated OCR Pipeline' },
+      { value: 'FFmpeg + Sharp', label: 'Frame Preprocessing' },
+      { value: 'MERN Stack', label: 'React + Express + MongoDB' },
+      { value: 'JWT + RBAC', label: 'Secure User Accounts' }
+    ],
+    architecture: {
+      title: 'Processing Pipeline: Video Ingestion → Frame Extraction → OCR',
+      challenge:
+        'Extracting accurate text from large uploaded videos without overwhelming server memory or returning noisy, duplicate OCR output.',
+      solution:
+        'Built an MVC Express.js backend with Multer streaming uploads, FFmpeg intelligent frame extraction, Sharp image enhancement, and Tesseract.js OCR—persisting frame-mapped text results in MongoDB for instant review.'
+    },
+    systemsTitle: 'Key Modules & Engineering Highlights',
+    systems: [
+      {
+        title: '1. Video Upload & Intelligent Frame Extraction',
+        subtitle: 'Large-file ingestion and frame sampling with FFmpeg & Sharp',
+        highlights: [
+          'Implemented robust video upload handling with Multer and request validation for large media files.',
+          'Used fluent-ffmpeg to extract key video frames and Sharp to preprocess frames for higher OCR recognition accuracy.'
+        ]
+      },
+      {
+        title: '2. OCR Engine & Frame-Mapped Result Visualization',
+        subtitle: 'Tesseract.js text recognition with real-time frontend feedback',
+        highlights: [
+          'Integrated Tesseract.js to extract text across sampled frames and map recognized text back to corresponding video frames.',
+          'Built a responsive React + Vite interface displaying processing status and structured, searchable extraction outputs.'
+        ]
+      },
+      {
+        title: '3. Authentication & Scalable REST Architecture',
+        subtitle: 'Modular Node.js/Express backend with MongoDB persistence',
+        highlights: [
+          'Designed RESTful MVC routes with JWT authentication, bcryptjs password hashing, and role-based access control.',
+          'Modeled user accounts and extraction history cleanly in MongoDB using Mongoose ODM.'
+        ]
+      }
+    ],
     githubLink: 'https://drive.google.com/drive/folders/1t4qKyVHTZbjHFtD9ua8eIXJ2B9Y4Vylh?usp=sharing'
   },
   {
-    id: 3,
+    id: 4,
+    badge: 'Cloud AI · Azure',
+    organization: 'Automotive Warranty MVP',
+    role: 'AI & Frontend Engineer',
     title: 'Garby - Azure Warranty Claims Processing MVP',
-    description: 'Intelligent web application for automated warranty claims processing featuring AI-powered document extraction, natural language queries, and real-time data management using Azure cloud services.',
+    description:
+      'Intelligent warranty claims automation platform featuring Azure Document Intelligence extraction, natural-language RAG queries, VIN/RO lookup, and Azure Data Lake ingestion.',
     technologies: [
-      // Core Frontend Technologies
-      'HTML5', 'CSS3', 'JavaScript (ES6+)', 'Font Awesome',
-      
-      // Azure Services
-      'Azure Blob Storage', 'Azure AI Document Intelligence', 'Azure Data Lake',
-      
-      // API & Communication
-      'REST APIs', 'Fetch API', 'Async/Await', 'JSON',
-      
-      // UI/UX Technologies
-      'Responsive Design', 'CSS Grid', 'Flexbox', 'CSS Animations',
-      
-      // Document Processing
-      'PDF Processing', 'OCR Integration', 'Data Extraction', 'CSV Export',
-      
-      // AI/ML Technologies
-      'RAG (Retrieval-Augmented Generation)', 'Natural Language Processing',
-      
-      // Development Tools
-      'Git', 'Version Control', 'Error Handling', 'Progress Tracking',
-      
-      // Web Standards
-      'Semantic HTML', 'Accessibility (WCAG)', 'Mobile-First Design',
-      
-      // Performance & Optimization
-      'Local Storage', 'Caching', 'Debouncing', 'Lazy Loading'
+      'Azure AI Document Intelligence',
+      'Azure Blob Storage',
+      'Azure Data Lake',
+      'RAG / NLP',
+      'JavaScript (ES6+)',
+      'HTML5 & CSS3',
+      'REST APIs',
+      'PDF / OCR Processing',
+      'CSV Export',
+      'WCAG Accessibility'
     ],
     image: '/static/projects/Garby.png',
-    detailedDescription: 'A comprehensive web application for intelligent document processing and warranty claims automation built with modern frontend technologies and Azure cloud services. Developed responsive single-page application with tab-based navigation featuring document upload with drag-and-drop functionality, real-time API status monitoring, and comprehensive error handling. Implemented AI-powered document extraction using Azure Document Intelligence with confidence scoring and field validation for warranty-specific data. Created advanced RAG query system enabling natural language searches across processed documents with VIN and repair order filtering capabilities. Built labor details lookup system with real-time data retrieval and parts/cost information display. Features include batch document processing with progress tracking, automatic Bronze layer ingestion to Azure Data Lake, CSV export functionality with formatted data extraction, missing field detection with email alerts, and comprehensive audit trails. Demonstrates expertise in frontend development, API integration, AI service implementation, document processing workflows, and building scalable cloud-integrated applications with focus on user experience and automation.',
+    detailedDescription:
+      'An intelligent document processing and warranty claims automation web application powered by Microsoft Azure AI services—automating PDF field extraction, confidence validation, Bronze-layer Data Lake ingestion, and natural-language RAG search across processed claims.',
+    metrics: [
+      { value: 'Azure AI', label: 'Document Intelligence' },
+      { value: 'RAG Search', label: 'Natural Language Queries' },
+      { value: 'Data Lake', label: 'Bronze Layer Ingestion' },
+      { value: 'Batch OCR', label: 'Confidence & Alerts' }
+    ],
+    architecture: {
+      title: 'Cloud Document Workflow: Ingestion → AI Extraction → RAG Querying',
+      challenge:
+        'Manual review of automotive warranty PDFs, repair orders, and labor/parts breakdowns is slow, error-prone, and difficult to audit across batches.',
+      solution:
+        'Integrated Azure AI Document Intelligence with confidence scoring, automated Azure Data Lake Bronze-layer ingestion, missing-field email alerts, and a RAG query layer supporting VIN and repair-order filtering.'
+    },
+    systemsTitle: 'Key Modules & Engineering Highlights',
+    systems: [
+      {
+        title: '1. AI Document Extraction & Confidence Validation',
+        subtitle: 'Automated batch PDF processing with Azure Document Intelligence',
+        highlights: [
+          'Built drag-and-drop batch document upload with real-time progress tracking and live API status monitoring.',
+          'Extracted structured warranty fields with confidence scoring, missing-field detection, email alerts, and formatted CSV exports.'
+        ]
+      },
+      {
+        title: '2. Natural-Language RAG Query & Labor Lookup',
+        subtitle: 'Fast semantic search and repair-order inspection',
+        highlights: [
+          'Created a RAG query interface enabling natural-language searches across processed claims with VIN and repair-order (RO) filtering.',
+          'Implemented real-time labor details lookup displaying parts and cost breakdowns with complete audit trails.'
+        ]
+      },
+      {
+        title: '3. Azure Storage Pipeline & Responsive SPA',
+        subtitle: 'Cloud-native persistence and accessible frontend engineering',
+        highlights: [
+          'Automated Bronze-layer ingestion into Azure Data Lake alongside Azure Blob Storage management.',
+          'Engineered a lightweight, mobile-first single-page application with semantic HTML, WCAG accessibility, local caching, and debounced queries.'
+        ]
+      }
+    ],
     githubLink: 'https://drive.google.com/drive/folders/1Xhbl-WIt7TfprbPXHuRkaME6q6MM0Ccx?usp=sharing'
   },
   {
-    id: 4,
+    id: 5,
+    badge: 'Desktop ERP · FinTech',
+    organization: 'SME Business Suite',
+    role: 'Full-Stack & Desktop Engineer',
     title: 'Friends Ledger - Complete Business Management System',
-    description: 'Comprehensive desktop business management application featuring inventory management, sales tracking, financial reporting, and automated investor profit distribution for small to medium enterprises.',
+    description:
+      'Cross-platform Electron desktop application for SMEs featuring barcode/IMEI inventory, multi-investor automated profit distribution, financial statements, and thermal receipt printing.',
     technologies: [
-      // Core Frontend Technologies
-      'React.js', 'Vite', 'Material-UI', 'React Router', 'React Query',
-      
-      // Core Backend Technologies
-      'FastAPI', 'Python', 'PostgreSQL', 'SQLAlchemy', 'Alembic',
-      
-      // Desktop & Authentication
-      'Electron', 'Electron Builder', 'JWT Authentication', 'bcrypt',
-      
-      // Database & ORM
-      'Pydantic', 'psycopg2-binary', 'python-dotenv',
-      
-      // PDF & Document Generation
-      'jsPDF', 'jspdf-autotable',
-      
-      // Frontend Libraries
-      'Axios', 'Emotion', 'Lucide React', 'React Webcam',
-      
-      // React Components
-      '@zxing/library', 'React Router DOM', '@tanstack/react-query',
-      
-      // Python Libraries
-      'passlib', 'python-jose', 'python-multipart', 'httpx', 'uvicorn',
-      
-      // Utilities & Misc
-      'TailwindCSS', 'PostCSS', 'ESLint', 'PyInstaller'
+      'Electron',
+      'React.js',
+      'Vite',
+      'Material-UI',
+      'React Query',
+      'FastAPI',
+      'Python',
+      'PostgreSQL',
+      'SQLAlchemy',
+      'Alembic',
+      'jsPDF',
+      'ZXing Barcode/IMEI',
+      'JWT & RBAC',
+      'TailwindCSS',
+      'PyInstaller'
     ],
     image: '/static/projects/FriendsLedger.jpeg',
-    detailedDescription: 'A comprehensive business management desktop application designed to streamline operations for small to medium enterprises. Built full-stack application with React.js frontend featuring Material-UI components and real-time data synchronization using React Query. Developed Python/FastAPI backend with PostgreSQL database and complex relational models using SQLAlchemy ORM. Implemented secure JWT authentication system with role-based access control and comprehensive audit trails. Features include advanced inventory management with barcode/IMEI scanning capabilities, multi-investor profit sharing with automated distribution algorithms, partial payment tracking and sales management, comprehensive financial reporting (P&L, Cash Flow, Balance Sheet), receipt generation with thermal printer integration, and refund processing with inventory reversal. Created cross-platform desktop application using Electron with native file system access and portable deployment capabilities. Demonstrates expertise in full-stack development, business logic implementation, financial systems, database design, and desktop application development with focus on automation and scalability.',
+    detailedDescription:
+      'A comprehensive cross-platform desktop business management system engineered for small-to-medium enterprises—unifying barcode/IMEI inventory control, partial-payment sales, automated multi-investor profit sharing, and real-time financial statements (P&L, Cash Flow, Balance Sheet).',
+    metrics: [
+      { value: 'Electron App', label: 'Cross-Platform Desktop' },
+      { value: 'IMEI / Barcode', label: 'Camera & Scanner Sync' },
+      { value: 'Auto Profit', label: 'Multi-Investor Splits' },
+      { value: 'P&L · Cash Flow', label: 'Full Financial Suite' }
+    ],
+    architecture: {
+      title: 'Desktop-First Full-Stack Architecture',
+      challenge:
+        'SME retail and trading businesses needed reliable desktop software capable of barcode/IMEI tracking, thermal receipt printing, complex investor profit-sharing math, and strict audit trails.',
+      solution:
+        'Paired an Electron + React/Material-UI desktop frontend (with React Query sync and ZXing scanning) with a packaged FastAPI + PostgreSQL/SQLAlchemy backend and automated PDF/thermal receipt generation.'
+    },
+    systemsTitle: 'Key Modules & Engineering Highlights',
+    systems: [
+      {
+        title: '1. Inventory Management & Barcode / IMEI Scanning',
+        subtitle: 'Accurate stock tracking with webcam & barcode integration',
+        highlights: [
+          'Built real-time inventory management with barcode and IMEI scanning powered by ZXing and React Webcam.',
+          'Implemented refund processing with automatic inventory reversal and full transaction audit trails.'
+        ]
+      },
+      {
+        title: '2. Multi-Investor Profit Distribution & Financial Reporting',
+        subtitle: 'Automated accounting statements and investor ledgers',
+        highlights: [
+          'Engineered automated multi-investor profit-sharing algorithms alongside partial-payment sales tracking.',
+          'Generated comprehensive financial reports including Profit & Loss (P&L), Cash Flow, and Balance Sheets.'
+        ]
+      },
+      {
+        title: '3. Thermal Receipt Printing & Portable Desktop Packaging',
+        subtitle: 'Native Electron deployment with secure RBAC',
+        highlights: [
+          'Integrated jsPDF and thermal printer support for branded customer receipts and ledger exports.',
+          'Packaged for portable desktop deployment using Electron Builder and PyInstaller, secured with JWT authentication and RBAC.'
+        ]
+      }
+    ],
     githubLink: 'https://drive.google.com/drive/folders/1L1Fn0rIr4jpNOWmxx9YqBHEts9-2Yz6H?usp=sharing'
   },
   {
-    id: 5,
-    title: 'Parchem AI - Intelligent Chemical Distribution Chatbot',
-    description: 'AI-powered chatbot for chemical industry providing 24/7 expert assistance, automated order processing, and customer engagement for international chemical distribution.',
-    technologies: [
-      // Core Frontend Technologies
-      'Streamlit', 'Python', 'HTML5', 'CSS3',
-      
-      // AI/ML Technologies (Most Important)
-      'OpenAI GPT-4o-mini', 'LangChain', 'Prompt Engineering', 'NLP Processing',
-      
-      // Authentication & Database
-      'Firebase Authentication', 'Google Cloud Firestore', 'Firebase Admin SDK',
-      'Pyrebase4', 'Session Management',
-      
-      // Backend & API
-      'Python', 'SMTP Integration', 'Email Automation',
-      'RESTful APIs', 'JSON Processing',
-      
-      // Cloud & Deployment
-      'Heroku', 'GitHub Actions', 'CI/CD Pipeline', 'Environment Variables',
-      'Cloud Deployment', 'Streamlit Cloud',
-      
-      // Security & Authentication
-      'JWT Tokens', 'Firebase Security Rules', 'API Key Management',
-      'User Authentication', 'Data Privacy',
-      
-      // Data Processing (Medium Importance)
-      'Python-dotenv', 'TOML', 'JSON Handling', 'Environment Configuration',
-      'Secrets Management',
-      
-      // Development Tools (Medium Importance)
-      'Git', 'Version Control', 'Virtual Environment', 'Package Management',
-      'pip', 'Requirements Management',
-      
-      // UI/UX Libraries (Medium Importance)
-      'Custom CSS', 'Responsive Design', 'Mobile Optimization',
-      'User Interface Design', 'Component Architecture',
-      
-      // Python Libraries (Medium Importance)
-      'Requests', 'HTTP Libraries', 'Email Libraries', 'Cryptography',
-      'PyJWT', 'Google Cloud Libraries',
-      
-      // Business Logic (Least Important)
-      'Order Processing', 'Workflow Automation', 'Business Logic',
-      'Customer Service', 'Lead Generation',
-      
-      // Utilities & Misc (Least Important)
-      'Logging', 'Error Handling', 'Configuration Management',
-      'File System Operations', 'System Integration'
-    ],
-    image: '/static/projects/parchem.png',
-    detailedDescription: 'Developed a sophisticated AI-powered chatbot solution for Parchem, a leading international chemical distributor, transforming customer engagement through intelligent automation. Built full-stack application using Streamlit framework with custom CSS styling for responsive web interface. Implemented advanced AI capabilities using LangChain framework integrated with OpenAI GPT-4o-mini model for specialized chemical knowledge, safety information, and customer interactions. Designed and implemented secure authentication system using Firebase Authentication with Firestore database for user management, session persistence, and chat history storage. Created automated order processing workflow with structured data collection, email notifications via SMTP integration, and lead generation capabilities. Developed modular Python architecture with separate packages for authentication (firebase.py, components.py, service.py), AI/LLM processing (chains.py, prompts.py), email handling, and order processing. Implemented comprehensive system for chemical expertise including product information, safety data, synthesis details, applications, and environmental impact assessments. Features include real-time conversational AI with context awareness and memory retention, secure user authentication and session management, automated order inquiry collection with email notifications, responsive design optimized for mobile and desktop, and admin dashboard for monitoring user interactions. Deployed scalable solution on Heroku cloud platform with CI/CD pipeline using GitHub Actions for automated deployment. Demonstrates expertise in AI/ML integration, full-stack development, database design, authentication systems, and business process automation in the chemical industry domain.'
-  },
-  {
     id: 6,
+    badge: 'Retail SaaS · POS',
+    organization: 'Retail Operations Suite',
+    role: 'Full-Stack Engineer',
     title: 'PrimeFlow POS - Complete Point of Sale System',
-    description: 'A comprehensive, production-ready Point of Sale system for retail businesses featuring inventory management, sales tracking, customer relationship management, and financial reporting capabilities.',
+    description:
+      'Production-ready retail Point of Sale platform featuring real-time inventory control, multi-method checkout, customer credit/dues ledgers, Chart.js analytics, and branded PDF receipts.',
     technologies: [
-      // Core Frontend Technologies
-      'React.js', 'Vite', 'Material-UI', 'React Router', 'Zustand',
-      
-      // Core Backend Technologies
-      'FastAPI', 'Python', 'MySQL', 'SQLAlchemy', 'Alembic',
-      
-      // Authentication & Security
-      'JWT Authentication', 'bcrypt', 'passlib', 'python-jose', 'python-multipart',
-      
-      // Database & ORM
-      'Pydantic', 'PyMySQL', 'python-dotenv',
-      
-      // Frontend Libraries
-      'Axios', 'Chart.js', 'Day.js', 'jsPDF', 'jspdf-autotable', 'html2canvas',
-      'Emotion', 'Notistack', 'Lodash', 'React Chart.js 2',
-      
-      // Development Tools
-      'ESLint', '@vitejs/plugin-react-swc', 'Globals',
-      
-      // Python Libraries
-      'Cryptography', 'PyJWT', 'HTTPx', 'WebSockets', 'Starlette',
-      
-      // Testing & Quality
-      'Pytest', 'pytest-mock',
-      
-      // Additional Services
-      'Supabase', 'Gotrue', 'Postgrest', 'Realtime',
-      
-      // Utilities
-      'UUID', 'Date-fns', 'Python-dateutil'
+      'React.js',
+      'Vite',
+      'Material-UI',
+      'Zustand',
+      'FastAPI',
+      'Python',
+      'MySQL',
+      'SQLAlchemy',
+      'Alembic',
+      'Chart.js',
+      'jsPDF',
+      'Supabase',
+      'JWT & RBAC',
+      'Pytest'
     ],
     image: '/static/projects/PrimeFlowSS21.png',
-    detailedDescription: 'A comprehensive Point of Sale system designed to streamline retail operations with advanced inventory management, sales tracking, and customer relationship features. Built full-stack application with React.js frontend featuring Material-UI components and responsive design for optimal user experience. Developed Python/FastAPI backend with MySQL database using SQLAlchemy ORM for efficient data management and Alembic for database migrations. Implemented secure JWT authentication system with role-based access control for admin and cashier users. Features include real-time inventory management with automatic stock updates, comprehensive order processing with multiple payment methods, customer credit management with advance payment tracking, and sophisticated order return system with inventory restoration. Built analytics dashboard with data visualization using Chart.js for sales metrics and business insights. Integrated PDF generation for professional receipts and customer history reports using jsPDF with company branding. Implemented advanced financial features including customer dues management, partial payments, and transaction history tracking. The system handles complex business logic such as inventory corrections, financial calculations, and audit trails. Demonstrates expertise in full-stack development, database design, user authentication, real-time systems, and business process automation with focus on scalability, security, and user experience.',
+    detailedDescription:
+      'A production-ready Point of Sale and retail management system engineered to streamline checkout, inventory reconciliation, customer credit/dues tracking, returns with stock restoration, and executive sales analytics.',
+    metrics: [
+      { value: 'Real-Time', label: 'Stock & Order Sync' },
+      { value: 'Multi-Pay', label: 'Credit · Dues · Returns' },
+      { value: 'Chart.js', label: 'Sales Analytics Hub' },
+      { value: 'Pytest', label: 'Tested FastAPI Backend' }
+    ],
+    architecture: {
+      title: 'Transactional Retail POS Architecture',
+      challenge:
+        'Retail operations require atomic stock updates across sales, partial payments, advance credits, and order returns while giving managers real-time financial visibility.',
+      solution:
+        'Engineered a React + Zustand + Material-UI frontend backed by FastAPI, MySQL/SQLAlchemy, and Alembic migrations—complete with role-based Admin/Cashier workflows, Chart.js dashboards, and jsPDF receipt generation.'
+    },
+    systemsTitle: 'Key Modules & Engineering Highlights',
+    systems: [
+      {
+        title: '1. Checkout, Multi-Payment & Order Returns Engine',
+        subtitle: 'Atomic inventory updates with full transaction audit trails',
+        highlights: [
+          'Built fast POS order processing supporting multiple payment methods, partial payments, and automatic real-time stock deductions.',
+          'Implemented an order return workflow with automatic inventory restoration and financial ledger corrections.'
+        ]
+      },
+      {
+        title: '2. Customer Credit, Dues & Branded PDF Reporting',
+        subtitle: 'CRM-integrated customer ledgers and instant receipts',
+        highlights: [
+          'Created customer credit management supporting advance payment tracking, dues balances, and full transaction histories.',
+          'Integrated jsPDF and html2canvas to generate branded receipts and downloadable customer history reports.'
+        ]
+      },
+      {
+        title: '3. Sales Analytics Dashboard & Tested Backend',
+        subtitle: 'Role-based retail controls with automated test coverage',
+        highlights: [
+          'Built interactive sales analytics dashboards using Chart.js for revenue trends and operational insights.',
+          'Secured Admin and Cashier roles with JWT/bcrypt RBAC and verified core FastAPI business logic with Pytest.'
+        ]
+      }
+    ],
     githubLink: 'https://drive.google.com/drive/folders/10b-jBwSXGnkLvjuShygoFfM8Ark8nQ-K?usp=sharing'
-  },
-  {
-    id: 7,
-    title: 'Uxpendit - Live AI Business Automation Platform',
-    description: 'Commercial SaaS website for AI business automation services built with Next.js 14, featuring multilingual support and global deployment.',
-    technologies: ['Next.js 14', 'AI Integration', 'SaaS', 'Multilingual'],
-    image: '/static/projects/uxpendit.png',
-    detailedDescription: 'Developed and deployed a commercial SaaS website for AI business automation services. Built with Next.js 14, featuring multilingual support, AI integrations, and optimized for conversions. Successfully launched and serving real customers globally. This project for Smart Zone Leaders (pvt) ltd demonstrates expertise in building production-ready SaaS applications with modern web technologies and international deployment capabilities.',
-    githubLink: 'https://github.com/example/uxpendit',
   }
 ];
 
 export default function ProjectsSection() {
   const [selectedProject, setSelectedProject] = useState(null);
+  const [expandedSystem, setExpandedSystem] = useState(0);
+  const [modalImageError, setModalImageError] = useState(false);
 
   const handleProjectClick = (project) => {
     setSelectedProject(project);
+    setExpandedSystem(0);
+    setModalImageError(false);
   };
 
   const handleCloseModal = () => {
     setSelectedProject(null);
+  };
+
+  const handleAccordionChange = (index) => (_, isExpanded) => {
+    setExpandedSystem(isExpanded ? index : false);
   };
 
   return (
@@ -285,12 +505,13 @@ export default function ProjectsSection() {
         <Grid size={{ lg: 5, xs: 12 }}>
           <Box maxWidth={450} position="sticky" top={0} pt={4}>
             <H2 fontSize={36}>Key Projects</H2>
-            
+
             <Paragraph mt={2} fontSize={16} color="text.secondary">
-              <strong>Project Access:</strong> Click "View Project Proof" to see screenshots and code samples. 
-              For full repository access (private/client projects), please book a demo through the contact section.
+              <strong>Project Access:</strong> Explore production portals, official publications, or
+              click "View Project Proof" for screenshots and code samples. For private/enterprise
+              walkthroughs, please book a demo through the contact section.
             </Paragraph>
-            
+
             <Paragraph mt={2} fontSize={16} color="primary.main" sx={{ fontStyle: 'italic' }}>
               Click on any project card to view detailed information
             </Paragraph>
@@ -301,9 +522,9 @@ export default function ProjectsSection() {
           <Grid size={12}>
             <Stack spacing={3}>
               {PROJECTS.map((project) => (
-                <ProjectCard 
-                  key={project.id} 
-                  project={project} 
+                <ProjectCard
+                  key={project.id}
+                  project={project}
                   onClick={() => handleProjectClick(project)}
                 />
               ))}
@@ -318,114 +539,483 @@ export default function ProjectsSection() {
         onClose={handleCloseModal}
         aria-labelledby="project-modal-title"
         aria-describedby="project-modal-description"
+        slotProps={{
+          backdrop: {
+            sx: {
+              backdropFilter: 'blur(4px)',
+              bgcolor: 'rgba(15, 23, 42, 0.55)'
+            }
+          }
+        }}
         sx={{
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          p: 2
+          p: { xs: 1.5, sm: 2.5 }
         }}
       >
         <Box
           sx={{
             position: 'relative',
+            display: 'flex',
+            flexDirection: 'column',
             bgcolor: 'background.paper',
-            borderRadius: 2,
+            borderRadius: 2.5,
+            border: '1px solid',
+            borderColor: 'divider',
             boxShadow: 24,
-            maxWidth: 800,
+            maxWidth: 880,
             width: '100%',
-            maxHeight: '90vh',
-            overflow: 'auto',
-            p: 4
+            maxHeight: '88vh',
+            overflow: 'hidden',
+            outline: 'none'
           }}
         >
           {selectedProject && (
             <>
-              <IconButton
-                onClick={handleCloseModal}
+              {/* Sticky Top Header (always visible while scrolling) */}
+              <Box
                 sx={{
-                  position: 'absolute',
-                  right: 8,
-                  top: 8,
-                  color: 'grey.500'
+                  flexShrink: 0,
+                  px: { xs: 2.5, sm: 3.5 },
+                  py: 2.25,
+                  borderBottom: '1px solid',
+                  borderColor: 'divider',
+                  bgcolor: 'background.paper',
+                  display: 'flex',
+                  alignItems: 'flex-start',
+                  justifyContent: 'space-between',
+                  gap: 2
                 }}
               >
-                ✕
-              </IconButton>
-              
-              <Typography id="project-modal-title" variant="h4" component="h2" gutterBottom>
-                {selectedProject.title}
-              </Typography>
-              
-              <Box sx={{ mb: 3 }}>
-                <Box sx={{ display: 'flex', gap: 2, flexWrap: 'wrap' }}>
-                  <Box
-                    component="a"
-                    href={selectedProject.githubLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                <Box sx={{ minWidth: 0 }}>
+                  {(selectedProject.badge || selectedProject.organization) && (
+                    <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap mb={1}>
+                      {selectedProject.badge && (
+                        <Chip
+                          icon={
+                            selectedProject.featured ? (
+                              <VerifiedIcon sx={{ fontSize: 15 }} />
+                            ) : undefined
+                          }
+                          label={selectedProject.badge}
+                          color="primary"
+                          variant={selectedProject.featured ? 'filled' : 'outlined'}
+                          size="small"
+                          sx={{ height: 24, fontSize: 12, fontWeight: 600 }}
+                        />
+                      )}
+                      {selectedProject.organization && (
+                        <Chip
+                          label={selectedProject.organization}
+                          variant="outlined"
+                          size="small"
+                          sx={{ height: 24, fontSize: 12, fontWeight: 500 }}
+                        />
+                      )}
+                    </Stack>
+                  )}
+
+                  <Typography
+                    id="project-modal-title"
+                    variant="h5"
+                    component="h2"
                     sx={{
-                      px: 3,
-                      py: 1.5,
-                      bgcolor: 'grey.900',
-                      color: 'white',
-                      borderRadius: 1,
-                      textDecoration: 'none',
-                      display: 'inline-block',
-                      '&:hover': {
-                        bgcolor: 'grey.700'
-                      }
+                      fontSize: { xs: '1.15rem', sm: '1.45rem' },
+                      fontWeight: 700,
+                      lineHeight: 1.3
                     }}
                   >
-                    View Project Proof
+                    {selectedProject.title}
+                  </Typography>
+
+                  {selectedProject.role && (
+                    <Typography
+                      variant="body2"
+                      color="primary.main"
+                      fontWeight={600}
+                      sx={{ mt: 0.5 }}
+                    >
+                      {selectedProject.role}
+                    </Typography>
+                  )}
+                </Box>
+
+                <IconButton
+                  onClick={handleCloseModal}
+                  aria-label="Close project details"
+                  size="small"
+                  sx={{
+                    flexShrink: 0,
+                    width: 36,
+                    height: 36,
+                    border: '1px solid',
+                    borderColor: 'divider',
+                    bgcolor: 'action.hover',
+                    color: 'text.primary',
+                    transition: 'all 0.2s ease',
+                    '&:hover': {
+                      bgcolor: 'action.selected',
+                      borderColor: 'text.secondary'
+                    }
+                  }}
+                >
+                  <CloseIcon fontSize="small" />
+                </IconButton>
+              </Box>
+
+              {/* Independently Scrollable Body with Custom Theme Scrollbar */}
+              <Box
+                sx={{
+                  flex: 1,
+                  minHeight: 0,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  overflow: 'hidden'
+                }}
+              >
+                <Scrollbar sx={{ flex: 1, minHeight: 0, maxHeight: '100%' }}>
+                  <Box sx={{ px: { xs: 2.5, sm: 3.5 }, py: 3 }}>
+                    {/* Preview Screenshot */}
+                    {selectedProject.image && !modalImageError && (
+                      <Box
+                        sx={{
+                          mb: 3,
+                          borderRadius: 2,
+                          overflow: 'hidden',
+                          border: '1px solid',
+                          borderColor: 'divider',
+                          bgcolor: 'action.hover'
+                        }}
+                      >
+                        <Box
+                          component="img"
+                          src={selectedProject.image}
+                          alt={selectedProject.title}
+                          onError={() => setModalImageError(true)}
+                          sx={{
+                            width: '100%',
+                            maxHeight: 320,
+                            objectFit: 'cover',
+                            objectPosition: selectedProject.imagePosition || 'center',
+                            display: 'block'
+                          }}
+                        />
+                      </Box>
+                    )}
+
+                    {/* Key Highlights / Metrics Strip */}
+                    {selectedProject.metrics && (
+                      <Grid container spacing={1.5} sx={{ mb: 3 }}>
+                        {selectedProject.metrics.map((metric, idx) => (
+                          <Grid
+                            key={idx}
+                            size={{
+                              xs: 6,
+                              sm: selectedProject.metrics.length === 3 ? 4 : 3
+                            }}
+                          >
+                            <Box
+                              sx={{
+                                p: 1.75,
+                                borderRadius: 1.5,
+                                border: '1px solid',
+                                borderColor: 'divider',
+                                bgcolor: 'action.hover',
+                                textAlign: 'center',
+                                height: '100%'
+                              }}
+                            >
+                              <Typography
+                                variant="h6"
+                                color="primary.main"
+                                fontWeight={700}
+                                fontSize={17}
+                              >
+                                {metric.value}
+                              </Typography>
+                              <Typography variant="caption" color="text.secondary" fontWeight={500}>
+                                {metric.label}
+                              </Typography>
+                            </Box>
+                          </Grid>
+                        ))}
+                      </Grid>
+                    )}
+
+                    {/* Executive Summary */}
+                    <Typography
+                      id="project-modal-description"
+                      variant="body1"
+                      paragraph
+                      sx={{ lineHeight: 1.7 }}
+                    >
+                      {selectedProject.detailedDescription}
+                    </Typography>
+
+                    {/* Architecture & Engineering Approach */}
+                    {selectedProject.architecture && (
+                      <Box
+                        sx={{
+                          mb: 3,
+                          p: 2.5,
+                          borderRadius: 2,
+                          border: '1px solid',
+                          borderColor: 'divider',
+                          bgcolor: 'action.hover'
+                        }}
+                      >
+                        <Typography variant="subtitle1" fontWeight={700} gutterBottom>
+                          {selectedProject.architecture.title ||
+                            'Architecture & Engineering Approach'}
+                        </Typography>
+                        <Typography variant="body2" color="text.secondary" paragraph sx={{ mb: 1.25 }}>
+                          <strong>Challenge:</strong> {selectedProject.architecture.challenge}
+                        </Typography>
+                        <Typography variant="body2" color="text.secondary" sx={{ mb: 0 }}>
+                          <strong>Solution:</strong> {selectedProject.architecture.solution}
+                        </Typography>
+                      </Box>
+                    )}
+
+                    {/* Expandable Modules / Systems Accordions */}
+                    {selectedProject.systems && (
+                      <Box sx={{ mb: 3 }}>
+                        <Typography variant="h6" fontWeight={700} sx={{ mb: 1.5 }}>
+                          {selectedProject.systemsTitle || 'Key Modules & Engineering Highlights'}
+                        </Typography>
+                        <Stack spacing={1}>
+                          {selectedProject.systems.map((system, index) => (
+                            <Accordion
+                              key={index}
+                              expanded={expandedSystem === index}
+                              onChange={handleAccordionChange(index)}
+                              disableGutters
+                              elevation={0}
+                              sx={{
+                                border: '1px solid',
+                                borderColor: expandedSystem === index ? 'primary.main' : 'divider',
+                                borderRadius: '10px !important',
+                                overflow: 'hidden',
+                                '&:before': { display: 'none' }
+                              }}
+                            >
+                              <AccordionSummary
+                                expandIcon={<ExpandMoreIcon />}
+                                sx={{
+                                  bgcolor:
+                                    expandedSystem === index ? 'action.selected' : 'transparent'
+                                }}
+                              >
+                                <Box>
+                                  <Typography variant="subtitle2" fontWeight={700}>
+                                    {system.title}
+                                  </Typography>
+                                  {system.subtitle && (
+                                    <Typography
+                                      variant="caption"
+                                      color="text.secondary"
+                                      display="block"
+                                    >
+                                      {system.subtitle}
+                                    </Typography>
+                                  )}
+                                </Box>
+                              </AccordionSummary>
+                              <AccordionDetails sx={{ pt: 1.5, pb: 2 }}>
+                                <Box component="ul" sx={{ m: 0, pl: 2.5 }}>
+                                  {system.highlights.map((item, hIdx) => (
+                                    <Typography
+                                      key={hIdx}
+                                      component="li"
+                                      variant="body2"
+                                      color="text.secondary"
+                                      sx={{ mb: 0.75, lineHeight: 1.6 }}
+                                    >
+                                      {item}
+                                    </Typography>
+                                  ))}
+                                </Box>
+                              </AccordionDetails>
+                            </Accordion>
+                          ))}
+                        </Stack>
+                      </Box>
+                    )}
+
+                    {/* Official Faculty Training & Adoption Spotlight */}
+                    {selectedProject.training && (
+                      <Box
+                        sx={{
+                          mb: 3,
+                          p: 2.5,
+                          borderRadius: 2,
+                          border: '1px solid',
+                          borderColor: 'primary.main',
+                          bgcolor: 'action.hover'
+                        }}
+                      >
+                        <Stack direction="row" spacing={1} alignItems="center" mb={1}>
+                          <SchoolIcon color="primary" fontSize="small" />
+                          <Typography variant="caption" color="primary.main" fontWeight={700}>
+                            {selectedProject.training.badge}
+                          </Typography>
+                        </Stack>
+                        <Typography variant="subtitle1" fontWeight={700} gutterBottom>
+                          {selectedProject.training.title}
+                        </Typography>
+                        <Typography variant="body2" color="text.secondary" paragraph sx={{ mb: 1.5 }}>
+                          {selectedProject.training.summary}
+                        </Typography>
+                        <Box
+                          component="a"
+                          href={selectedProject.training.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          sx={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: 0.5,
+                            color: 'primary.main',
+                            fontWeight: 600,
+                            fontSize: 14,
+                            textDecoration: 'none',
+                            '&:hover': { textDecoration: 'underline' }
+                          }}
+                        >
+                          Read Official Announcement on uor.edu.pk
+                          <OpenInNewIcon sx={{ fontSize: 15 }} />
+                        </Box>
+                      </Box>
+                    )}
+
+                    <Divider sx={{ my: 2.5 }} />
+
+                    {/* Tech Stack */}
+                    <Box>
+                      <Typography variant="subtitle2" fontWeight={700} sx={{ mb: 1.5 }}>
+                        Technologies & Stack
+                      </Typography>
+                      <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, lineHeight: 1.8 }}>
+                        {selectedProject.technologies.map((tech, index) => (
+                          <Box
+                            key={index}
+                            sx={{
+                              px: 1.75,
+                              py: 0.75,
+                              bgcolor: 'primary.light',
+                              color: 'primary.contrastText',
+                              borderRadius: 1,
+                              fontSize: 13,
+                              fontWeight: 500,
+                              display: 'inline-block'
+                            }}
+                          >
+                            {tech}
+                          </Box>
+                        ))}
+                      </Box>
+                    </Box>
                   </Box>
+                </Scrollbar>
+              </Box>
+
+              {/* Sticky Bottom Action Footer */}
+              <Box
+                sx={{
+                  flexShrink: 0,
+                  px: { xs: 2.5, sm: 3.5 },
+                  py: 1.75,
+                  borderTop: '1px solid',
+                  borderColor: 'divider',
+                  bgcolor: 'background.paper',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  flexWrap: 'wrap',
+                  gap: 1.5
+                }}
+              >
+                <Box sx={{ display: 'flex', gap: 1.25, flexWrap: 'wrap' }}>
                   {selectedProject.liveLink && (
-                    <Box
+                    <Button
                       component="a"
                       href={selectedProject.liveLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      sx={{
-                        px: 3,
-                        py: 1.5,
-                        bgcolor: 'primary.main',
-                        color: 'white',
-                        borderRadius: 1,
-                        textDecoration: 'none',
-                        display: 'inline-block',
-                        '&:hover': {
-                          bgcolor: 'primary.dark'
-                        }
-                      }}
+                      variant="contained"
+                      size="small"
+                      endIcon={<OpenInNewIcon sx={{ fontSize: 15 }} />}
+                      sx={{ px: 2, py: 0.9, borderRadius: 1.5, fontWeight: 600 }}
                     >
-                      Live Demo
-                    </Box>
+                      {selectedProject.liveLinkLabel || 'Live Demo'}
+                    </Button>
                   )}
-                </Box>
-              </Box>
-              
-              <Typography id="project-modal-description" variant="body1" paragraph>
-                {selectedProject.detailedDescription}
-              </Typography>
-              
-              <Box sx={{ mt: 3 }}>
-                <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, lineHeight: 1.8 }}>
-                  {selectedProject.technologies.map((tech, index) => (
-                    <Box
-                      key={index}
+
+                  {selectedProject.training?.url && (
+                    <Button
+                      component="a"
+                      href={selectedProject.training.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      variant="contained"
+                      size="small"
+                      startIcon={<SchoolIcon sx={{ fontSize: 16 }} />}
+                      endIcon={<OpenInNewIcon sx={{ fontSize: 15 }} />}
                       sx={{
                         px: 2,
-                        py: 1,
-                        bgcolor: 'primary.light',
-                        color: 'primary.contrastText',
-                        borderRadius: 1,
-                        fontSize: 14,
-                        display: 'inline-block'
+                        py: 0.9,
+                        borderRadius: 1.5,
+                        fontWeight: 600,
+                        bgcolor: 'grey.900',
+                        color: 'common.white',
+                        '&:hover': { bgcolor: 'grey.700' }
                       }}
                     >
-                      {tech}
-                    </Box>
-                  ))}
+                      Official UOR Training Feature
+                    </Button>
+                  )}
+
+                  {selectedProject.githubLink && (
+                    <Button
+                      component="a"
+                      href={selectedProject.githubLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      variant="contained"
+                      size="small"
+                      endIcon={<OpenInNewIcon sx={{ fontSize: 15 }} />}
+                      sx={{
+                        px: 2,
+                        py: 0.9,
+                        borderRadius: 1.5,
+                        fontWeight: 600,
+                        bgcolor: 'grey.900',
+                        color: 'common.white',
+                        '&:hover': { bgcolor: 'grey.700' }
+                      }}
+                    >
+                      View Project Proof
+                    </Button>
+                  )}
                 </Box>
+
+                <Button
+                  onClick={handleCloseModal}
+                  variant="outlined"
+                  color="inherit"
+                  size="small"
+                  sx={{
+                    px: 2,
+                    py: 0.85,
+                    borderRadius: 1.5,
+                    borderColor: 'divider',
+                    fontWeight: 600,
+                    ml: 'auto'
+                  }}
+                >
+                  Close
+                </Button>
               </Box>
             </>
           )}
@@ -442,13 +1032,12 @@ function ProjectCard({ project, onClick }) {
         p: 3,
         cursor: 'pointer',
         transition: 'all 0.3s ease',
+        border: project.featured ? '1.5px solid' : '1px solid',
+        borderColor: project.featured ? 'primary.main' : 'divider',
         '&:hover': {
           transform: 'translateY(-4px)',
           boxShadow: 4,
-          bgcolor: 'grey.50'
-        },
-        '&:hover[data-theme="dark"]': {
-          bgcolor: 'grey.800'
+          bgcolor: 'action.hover'
         }
       }}
       onClick={onClick}
@@ -461,7 +1050,9 @@ function ProjectCard({ project, onClick }) {
               height: 120,
               borderRadius: 2,
               overflow: 'hidden',
-              bgcolor: 'grey.100'
+              bgcolor: 'grey.100',
+              border: '1px solid',
+              borderColor: 'divider'
             }}
           >
             <Box
@@ -471,7 +1062,8 @@ function ProjectCard({ project, onClick }) {
               sx={{
                 width: '100%',
                 height: '100%',
-                objectFit: 'cover'
+                objectFit: 'cover',
+                objectPosition: project.imagePosition || 'center'
               }}
               onError={(e) => {
                 e.target.style.display = 'none';
@@ -497,22 +1089,45 @@ function ProjectCard({ project, onClick }) {
             </Box>
           </Box>
         </Grid>
-        
+
         <Grid size={{ md: 9, xs: 12 }}>
-          <Stack spacing={2}>
+          <Stack spacing={1.5}>
+            {(project.badge || project.training) && (
+              <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
+                {project.badge && (
+                  <Chip
+                    label={project.badge}
+                    color="primary"
+                    variant={project.featured ? 'filled' : 'outlined'}
+                    size="small"
+                    sx={{ height: 22, fontSize: 11, fontWeight: 600 }}
+                  />
+                )}
+                {project.training && (
+                  <Chip
+                    icon={<SchoolIcon sx={{ fontSize: 14 }} />}
+                    label="Featured on uor.edu.pk"
+                    variant="outlined"
+                    size="small"
+                    sx={{ height: 22, fontSize: 11, fontWeight: 500 }}
+                  />
+                )}
+              </Stack>
+            )}
+
             <H6 fontSize={20}>{project.title}</H6>
             <Paragraph fontSize={16} color="text.secondary">
               {project.description}
             </Paragraph>
             <Box>
-              <Stack direction="row" spacing={1} flexWrap="wrap">
-                {project.technologies.slice(0, 3).map((tech, index) => (
+              <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
+                {project.technologies.slice(0, 4).map((tech, index) => (
                   <Box
                     key={index}
                     sx={{
                       px: 1.5,
                       py: 0.5,
-                      bgcolor: 'grey.200',
+                      bgcolor: 'action.selected',
                       borderRadius: 1,
                       fontSize: 12
                     }}
@@ -520,9 +1135,9 @@ function ProjectCard({ project, onClick }) {
                     {tech}
                   </Box>
                 ))}
-                {project.technologies.length > 3 && (
-                  <Box sx={{ px: 1.5, py: 0.5, fontSize: 12, color: 'grey.500' }}>
-                    +{project.technologies.length - 3} more
+                {project.technologies.length > 4 && (
+                  <Box sx={{ px: 1.5, py: 0.5, fontSize: 12, color: 'text.secondary' }}>
+                    +{project.technologies.length - 4} more
                   </Box>
                 )}
               </Stack>
